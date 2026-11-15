@@ -29,13 +29,13 @@
         </div>
       </div>
 
-      <!-- 네비게이션 탭 메뉴 (계산기 탭을 GitHub Issues 임베디드 탭으로 교체) -->
+      <!-- 네비게이션 탭 메뉴 -->
       <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
         <button onclick="switchTab('home')" id="nav-home" class="text-indigo-400 font-bold transition flex items-center gap-1.5">
           <i class="fa-solid fa-house"></i> 홈 소개
         </button>
         <button onclick="switchTab('issues')" id="nav-issues" class="text-slate-400 hover:text-indigo-300 transition flex items-center gap-1.5">
-          <i class="fa-solid fa-circle-exclamation text-amber-400"></i> GitHub Issues (임베드)
+          <i class="fa-solid fa-circle-exclamation text-amber-400"></i> GitHub Issues
         </button>
         <button onclick="switchTab('board')" id="nav-board" class="text-slate-400 hover:text-indigo-300 transition flex items-center gap-1.5">
           <i class="fa-brands fa-readme"></i> 깃허브 커뮤니티 게시판
@@ -62,7 +62,7 @@
           이슈 관리와 커뮤니티가 있는 웹사이트
         </h1>
         <p class="text-slate-400 text-sm leading-relaxed">
-          상단 메뉴를 통해 <strong class="text-white">GitHub Issues</strong> 화면을 웹페이지 내에서 바로 확인하거나, <strong class="text-white">Giscus 게시판</strong>을 통해 소통할 수 있습니다.
+          상단 메뉴를 통해 <strong class="text-white">GitHub Issues</strong>로 이동해 버그를 리포트하거나, <strong class="text-white">Giscus 게시판</strong>을 통해 소통할 수 있습니다.
         </p>
       </div>
 
@@ -72,9 +72,9 @@
           <div class="w-10 h-10 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg">
             <i class="fa-solid fa-circle-exclamation"></i>
           </div>
-          <h2 class="text-lg font-bold text-white">GitHub Issues 임베디드</h2>
-          <p class="text-xs text-slate-400 leading-relaxed">프로젝트 버그 리포트와 기능 요청 사항을 웹사이트 내부에서 바로 조회할 수 있습니다.</p>
-          <button onclick="switchTab('issues')" class="text-xs text-amber-400 font-semibold hover:underline">Issues 확인하기 &rarr;</button>
+          <h2 class="text-lg font-bold text-white">GitHub Issues 바로가기</h2>
+          <p class="text-xs text-slate-400 leading-relaxed">프로젝트 버그 리포트와 기능 요청 사항을 깃허브 이슈 페이지에서 안전하고 쾌적하게 관리하세요.</p>
+          <button onclick="switchTab('issues')" class="text-xs text-amber-400 font-semibold hover:underline">Issues 탭으로 이동 &rarr;</button>
         </div>
 
         <!-- 커뮤니티 게시판 이동 카드 -->
@@ -83,29 +83,30 @@
             <i class="fa-brands fa-github"></i>
           </div>
           <h2 class="text-lg font-bold text-white">Giscus 깃허브 게시판</h2>
-          <p class="text-xs text-slate-400 leading-relaxed">별도의 회원가입 없이 깃허브 계정으로 로그인해 의견을 남기고 소통할 수 있는 오픈소스 커뮤니티 공간입니다.</p>
+          <p class="text-xs text-slate-400 leading-relaxed">별도의 회원가입 없이 깃허브 계정으로 로그인해 의견을 남기고 소통할 수 있는 오픈소스 커뮤니티 공간입니다[cite: 7, 8].</p>
           <button onclick="switchTab('board')" class="text-xs text-emerald-400 font-semibold hover:underline">게시판 구경하기 &rarr;</button>
         </div>
       </div>
     </section>
 
-    <!-- 2. GitHub Issues 임베디드 섹션 (새로 추가됨) -->
-    <section id="section-issues" class="space-y-4 hidden max-w-3xl mx-auto bg-[#111927] border border-slate-800 p-6 rounded-2xl shadow-xl">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-        <div>
-          <h2 class="text-lg font-bold text-white flex items-center gap-2">
-            <i class="fa-solid fa-circle-exclamation text-amber-400"></i> GitHub Issues (실시간 임베드)
-          </h2>
-          <p class="text-xs text-slate-400 mt-1">저장소의 이슈 페이지를 웹사이트 안에 그대로 불러와 실시간으로 확인합니다.</p>
-        </div>
-        <a href="https://github.com/sundayi0/web1102/issues" target="_blank" class="text-xs bg-amber-600 hover:bg-amber-500 text-white font-semibold px-3 py-1.5 rounded-lg transition">
-          새창에서 열기 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-        </a>
+    <!-- 2. GitHub Issues 안내 및 직관적 바로가기 섹션 (iframe 차단 문제 해결) -->
+    <section id="section-issues" class="space-y-6 hidden max-w-xl mx-auto bg-[#111927] border border-slate-800 p-8 rounded-2xl shadow-xl text-center">
+      <div class="w-14 h-14 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-2xl mx-auto mb-2">
+        <i class="fa-solid fa-circle-exclamation"></i>
+      </div>
+      <div class="space-y-2">
+        <h2 class="text-xl font-bold text-white">GitHub Issues (이슈 관리)</h2>
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          GitHub 보안 정책상 이슈 페이지는 외부 웹사이트 내부(iframe)에 직접 불러올 수 없습니다[cite: 11].<br>
+          아래 버튼을 눌러 <strong>공식 Issues 페이지</strong>로 이동하시면 버그 리포트와 태그 관리를 완벽하게 이용하실 수 있습니다.
+        </p>
       </div>
 
-      <!-- Issues 페이지를 웹 안에서 볼 수 있도록 임베드 (iframe) -->
-      <div class="w-full h-[500px] bg-[#0b0f19] border border-slate-800 rounded-xl overflow-hidden">
-        <iframe src="https://github.com/sundayi0/web1102/issues" class="w-full h-full border-0" title="GitHub Issues"></iframe>
+      <div class="pt-2">
+        <a href="https://github.com/sundayi0/web1102/issues" target="_blank" class="inline-flex items-center justify-center gap-2 w-full bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm py-3 rounded-xl transition shadow-lg shadow-amber-600/20">
+          <span>새 창에서 GitHub Issues 열기</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+        </a>
       </div>
     </section>
 
@@ -115,7 +116,7 @@
         <h2 class="text-lg font-bold text-white flex items-center gap-2">
           <i class="fa-brands fa-github text-emerald-400"></i> 프로젝트 자유게시판 & 피드백
         </h2>
-        <p class="text-xs text-slate-400 mt-1">하단의 <strong>Sign in with GitHub</strong> 버튼을 눌러 로그인 후 자유롭게 글을 남겨보세요.</p>
+        <p class="text-xs text-slate-400 mt-1">하단의 <strong>Sign in with GitHub</strong> 버튼을 눌러 로그인 후 자유롭게 글을 남겨보세요[cite: 7, 8].</p>
       </div>
 
       <!-- Giscus 위젯이 삽입될 영역 -->
@@ -147,7 +148,7 @@
 
   <!-- 자바스크립트 로직 -->
   <script>
-    // 네비게이션 탭 전환 함수 (홈, 이슈 임베드, 게시판)
+    // 네비게이션 탭 전환 함수
     function switchTab(tabId) {
       const sections = ['home', 'issues', 'board'];
       sections.forEach(id => {
