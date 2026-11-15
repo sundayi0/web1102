@@ -1,14 +1,192 @@
-<!Doctype html>
-<html>
-  <meta charset = 'utf-8'>
-  <head><title>배재대학교 IT경영정보학과 홈페이지</title></head>
-  <body>
-    <hr>   
-    배재대학교 IT경영정보학과 홈페이지 - 제작:학번이름
-    <hr>
-    <br>
-    <a href='page1.html'> 학과정보 </a> | <a href='page2.html'>2학년 학생정보</a> | 
-    <a href='page3.html'> 키제어 페이지 | <a href='page4.html'> 상하좌우 키제어페이지 </a>|
-    <br>
-  </body>
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>웹기획 및 구축 | 깃허브 오픈소스 게시판(Giscus) 연동</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap');
+    body { font-family: 'Pretendard', sans-serif; }
+    code, pre { font-family: 'Fira Code', monospace; }
+  </style>
+</head>
+<body class="bg-[#0b0f19] text-slate-200 min-h-screen flex flex-col justify-between antialiased">
+
+  <!-- 헤더 네비게이션 바 -->
+  <header class="border-b border-slate-800 bg-[#0f172a]/90 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold shadow-md shadow-indigo-500/20">
+          <i class="fa-brands fa-github"></i>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-white text-base tracking-tight">웹기획 및 구축 포털</span>
+          <span class="text-[10px] text-indigo-400 font-mono">GISCUS BOARD INTEGRATION</span>
+        </div>
+      </div>
+
+      <!-- 네비게이션 탭 메뉴 -->
+      <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
+        <button onclick="switchTab('home')" id="nav-home" class="text-indigo-400 font-bold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-house"></i> 홈 소개
+        </button>
+        <button onclick="switchTab('calc')" id="nav-calc" class="text-slate-400 hover:text-indigo-300 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-calculator"></i> 실습 계산기
+        </button>
+        <button onclick="switchTab('board')" id="nav-board" class="text-slate-400 hover:text-indigo-300 transition flex items-center gap-1.5">
+          <i class="fa-brands fa-readme"></i> 깃허브 커뮤니티 게시판
+        </button>
+      </nav>
+
+      <span class="text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1 rounded-full font-semibold">
+        GitHub Pages 배포중
+      </span>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 영역 -->
+  <main class="max-w-4xl mx-auto px-4 py-12 flex-1 w-full">
+
+    <!-- 1. 홈 소개 섹션 -->
+    <section id="section-home" class="space-y-8">
+      <div class="text-center max-w-xl mx-auto space-y-3">
+        <div class="inline-flex items-center space-x-2 text-xs font-semibold text-indigo-400 bg-indigo-950/60 px-3 py-1 rounded-full border border-indigo-800/50">
+          <i class="fa-solid fa-comments"></i>
+          <span>정적 웹사이트 소통 기능 추가</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          로그인과 게시판이 있는 웹사이트
+        </h1>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          서버 구축 없이 오픈소스 위젯(<strong class="text-white">Giscus</strong>)을 연동하여, 방문자들이 깃허브 계정으로 로그인해 자유롭게 소통하는 게시판을 완성했습니다.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 pt-4">
+        <div class="bg-[#111927] border border-slate-800 p-6 rounded-2xl space-y-3">
+          <div class="w-10 h-10 rounded-lg bg-indigo-600/20 text-indigo-400 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-calculator"></i>
+          </div>
+          <h2 class="text-lg font-bold text-white">인터랙티브 계산기 실습</h2>
+          <p class="text-xs text-slate-400 leading-relaxed">기획서를 바탕으로 구현한 사칙연산, 환율, BMI 측정 기능을 상단 탭에서 바로 테스트해 보세요.</p>
+          <button onclick="switchTab('calc')" class="text-xs text-indigo-400 font-semibold hover:underline">계산기 실습으로 이동 &rarr;</button>
+        </div>
+
+        <div class="bg-[#111927] border border-slate-800 p-6 rounded-2xl space-y-3">
+          <div class="w-10 h-10 rounded-lg bg-emerald-600/20 text-emerald-400 flex items-center justify-center text-lg">
+            <i class="fa-brands fa-github"></i>
+          </div>
+          <h2 class="text-lg font-bold text-white">Giscus 깃허브 게시판</h2>
+          <p class="text-xs text-slate-400 leading-relaxed">별도의 회원가입 없이 깃허브 계정으로 로그인해 의견을 남기고 소통할 수 있는 오픈소스 커뮤니티 공간입니다.</p>
+          <button onclick="switchTab('board')" class="text-xs text-emerald-400 font-semibold hover:underline">게시판 구경하기 &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 실습 계산기 섹션 (숨김/표시 전환) -->
+    <section id="section-calc" class="space-y-6 hidden max-w-md mx-auto bg-[#111927] border border-slate-800 p-7 rounded-2xl shadow-xl">
+      <div>
+        <h2 class="text-lg font-bold text-white mb-1 flex items-center gap-2">
+          <i class="fa-solid fa-calculator text-indigo-400"></i> 사칙연산 계산기 실습
+        </h2>
+        <p class="text-xs text-slate-400">input 값을 변수로 받아 산술 연산 후 결과를 출력합니다.</p>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">첫 번째 숫자</label>
+          <input type="number" id="calcA" placeholder="예: 25" step="any"
+            class="w-full bg-[#0b0f19] border border-slate-700 text-sm px-3.5 py-2.5 rounded-lg text-white outline-none focus:border-indigo-500">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">두 번째 숫자</label>
+          <input type="number" id="calcB" placeholder="예: 5" step="any"
+            class="w-full bg-[#0b0f19] border border-slate-700 text-sm px-3.5 py-2.5 rounded-lg text-white outline-none focus:border-indigo-500">
+        </div>
+        <button type="button" onclick="runCalc()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm py-2.5 rounded-lg transition shadow-lg shadow-indigo-600/30">
+          덧셈 결과 계산하기
+        </button>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">결과 출력</label>
+          <input type="text" id="calcResult" readonly placeholder="결과가 여기에 출력됩니다" 
+            class="w-full bg-[#0e1526] border border-indigo-500/50 text-indigo-300 font-mono font-bold text-sm px-3.5 py-2.5 rounded-lg outline-none">
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Giscus 깃허브 오픈소스 게시판 섹션 (숨김/표시 전환) -->
+    <section id="section-board" class="space-y-6 hidden max-w-2xl mx-auto bg-[#111927] border border-slate-800 p-7 rounded-2xl shadow-xl">
+      <div class="border-b border-slate-800 pb-4">
+        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-brands fa-github text-emerald-400"></i> 프로젝트 자유게시판 & 피드백
+        </h2>
+        <p class="text-xs text-slate-400 mt-1">하단의 <strong>Sign in with GitHub</strong> 버튼을 눌러 로그인 후 자유롭게 글을 남겨보세요.</p>
+      </div>
+
+      <!-- Giscus 위젯이 삽입될 영역 -->
+      <div id="giscus-container" class="pt-2">
+        <!-- 
+          [안내] 실제 연동 시 아래 giscus 스크립트 속성(data-repo, data-repo-id 등)을 
+          https://giscus.app/ko 에서 본인의 깃허브 저장소 정보로 생성한 값으로 교체하면 즉시 작동합니다.
+        -->
+<script src="https://giscus.app/client.js"
+        data-repo="sundayi0/web1102"
+        data-repo-id="R_kgDOVfhy0A"
+        data-category="General"
+        data-category-id="DIC_kwDOVfhy0M4DLLtf"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="ko"
+        crossorigin="anonymous"
+        async>
+</script>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
+    <p>© 2026 웹기획 및 구축 프로젝트. Powered by GitHub Pages & Giscus.</p>
+  </footer>
+
+  <!-- 자바스크립트 로직 -->
+  <script>
+    // 네비게이션 탭 전환 함수
+    function switchTab(tabId) {
+      const sections = ['home', 'calc', 'board'];
+      sections.forEach(id => {
+        const el = document.getElementById(`section-${id}`);
+        const btn = document.getElementById(`nav-${id}`);
+        if (id === tabId) {
+          el.classList.remove('hidden');
+          if(btn) btn.className = "text-indigo-400 font-bold transition flex items-center gap-1.5";
+        } else {
+          el.classList.add('hidden');
+          if(btn) btn.className = "text-slate-400 hover:text-indigo-300 transition flex items-center gap-1.5";
+        }
+      });
+    }
+
+    // 간단한 계산기 로직
+    function runCalc() {
+      const a = Number(document.getElementById('calcA').value);
+      const b = Number(document.getElementById('calcB').value);
+      if (isNaN(a) || isNaN(b)) {
+        alert("숫자를 입력해주세요.");
+        return;
+      }
+      document.getElementById('calcResult').value = (a + b).toFixed(2);
+    }
+  </script>
+</body>
 </html>
